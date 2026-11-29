@@ -204,3 +204,8 @@ body.standalone main.home{padding-top:10px;padding-bottom:24px}
 .card .dates{margin-top:4px}
 .card .dates b{font-size:14px;letter-spacing:.04em}   /* the card is 36px narrower than the page block; keeps the Christmas line on one row */
 .card .rules{text-align:center;margin-bottom:0}
+
+/* the PulseMesh link (2026-11-28): its second line in small plain letters */
+.btn.big.pm small{display:block;margin-top:3px;font-size:11px;letter-spacing:.04em;text-transform:none;-webkit-text-stroke:0;font-weight:600;opacity:.85}
+.btn.big.pm small.code{margin-top:4px;font-size:13px;letter-spacing:.08em}
+.btn.big.pm small.code b{font-weight:700;letter-spacing:.18em}

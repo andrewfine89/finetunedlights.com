@@ -33,7 +33,7 @@
 </script>
   <div class="statusbar" id="status"><i class="lamp" aria-hidden="true"></i><span id="status-text">Sunset to 10 pm, midnight on weekends</span><i class="lamp" aria-hidden="true"></i></div>
   <div class="btns">
-    <a class="btn big" href="#" id="expand">Vote for the next song</a>
+    <a class="btn big pm" href="https://psm.sh/MZVS" id="pmlink">Listen in PulseMesh<small class="code">Display code <b>MZVS</b></small><small>Best sync in the car</small></a>
   </div>
   <div class="roofwrap"><canvas id="roof"></canvas></div>
   <div class="btns below">
@@ -86,7 +86,7 @@
       fallback = setTimeout(collapse, 30000);
     }, 600);
   }
-  document.getElementById('expand').addEventListener('click', function (e) { e.preventDefault(); open(); });
+  // (the Vote button that opened the player in the page is now the PulseMesh link: Andrew, 2026-11-28, "for best results")
   document.getElementById('dockopen').addEventListener('click', open);
   document.getElementById('reopen').addEventListener('click', open);
   backEl.addEventListener('click', collapse);
@@ -107,7 +107,7 @@
   });
   document.getElementById('aboutback').addEventListener('click', function () { body.classList.remove('about-open'); });
   var loaded = false; document.getElementById('player').addEventListener('load', function () { loaded = true; });
-  setTimeout(function () { if (!loaded) { var a = document.getElementById('expand'); a.textContent = 'Open the player to vote'; a.href = 'https://psm.sh/MZVS'; a.onclick = null; dock.style.display = 'none'; } }, 10000);
+  setTimeout(function () { if (!loaded) { dock.style.display = 'none'; } }, 10000);
 
   // Live roofline: animate the real sequence on the house. Syncs to the player's
   // playback position when the page provides window.__pmPositionMs; otherwise it
