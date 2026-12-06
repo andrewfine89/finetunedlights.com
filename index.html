@@ -12,11 +12,11 @@
 <link rel="preload" as="image" href="tuner.webp?v=50">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,500&family=Josefin+Sans:wght@600;700&family=Roboto:wght@400;500;700&display=swap">
-<link rel="stylesheet" href="style.css?v=50">
+<link rel="stylesheet" href="style.css?v=51">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <script src="show.js?v=50" defer></script>
 <script src="holiday.js?v=50" defer></script>
-<script src="roof-player.js?v=50" defer></script>
+<script src="roof-player.js?v=51" defer></script>
 </head>
 <body class="app dock">
 <main class="home">
@@ -33,9 +33,19 @@
 </script>
   <div class="statusbar" id="status"><i class="lamp" aria-hidden="true"></i><span id="status-text">Sunset to 10 pm, midnight on weekends</span><i class="lamp" aria-hidden="true"></i></div>
   <div class="btns">
-    <a class="btn big pm" href="https://psm.sh/MZVS" id="pmlink">Listen in PulseMesh<small class="code">Display code <b>MZVS</b></small><small>Best sync in the car</small></a>
+    <a class="btn big pm" href="https://psm.sh/MZVS" id="pmlink">Get the PulseMesh app<small class="code">Display code <b>MZVS</b></small><small>Listen &amp; vote &middot; best sync in the car</small></a>
   </div>
-  <div class="roofwrap"><canvas id="roof"></canvas></div>
+<script>
+  // The PulseMesh button downloads the app (Andrew, 2026-12-05: "make it download the pulsemesh app for best sync
+  // in the car"): App Store on iPhone/iPad, Google Play on Android, the web player anywhere else.
+  (function () {
+    var ua = navigator.userAgent, a = document.getElementById('pmlink');
+    var ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (/Android/.test(ua)) a.href = 'https://play.google.com/store/apps/details?id=io.pulsemesh.app';
+    else if (ios) a.href = 'https://apps.apple.com/us/app/pulsemesh/id6695758719';
+  })();
+</script>
+  <div class="roofwrap"><canvas id="roof"></canvas><div class="np" id="np" hidden></div></div>
   <div class="btns below">
     <a class="btn big alt" href="about.html">About the show</a>
   </div>
@@ -109,19 +119,58 @@
   var loaded = false; document.getElementById('player').addEventListener('load', function () { loaded = true; });
   setTimeout(function () { if (!loaded) { dock.style.display = 'none'; } }, 10000);
 
-  // Live roofline: animate the real sequence on the house. Syncs to the player's
-  // playback position when the page provides window.__pmPositionMs; otherwise it
-  // runs as a gentle looping preview so the house is always alive.
-  // Wait for DOMContentLoaded so the deferred roof-player.js has executed.
+  // Live house: whatever the real house is playing (Andrew, 2026-12-05: "make whatever is playing show on the
+  // webpage"). Remote Falcon's public viewer API says what FPP is playing (it allows finetunedlights.com to read
+  // it); the lights come from show-data/ (tools/export_web_shows.py). Remote Falcon gives the song, not how far
+  // into it the house is, so the lights start when a new song starts; someone who opens the page mid-song sees
+  // its name at once and the lights join at the next song. LAG_MS: the song starts on the house about this long
+  // before Remote Falcon reports it (the FPP plugin's 1 s status check plus our 2 s poll, on average).
   window.addEventListener('DOMContentLoaded', async function () {
+    var RF = 'https://remotefalcon.com/remote-falcon-viewer/graphql', POLL_MS = 2000, LAG_MS = 2000;
+    var Q = '{ getShow(showSubdomain: "finetunedlights") { playingNow playingNext playingNowSequence { name displayName artist } } }';
+    var np = document.getElementById('np'), cache = {}, index = {}, r = null, cur = null, t0 = 0, synced = false;
+    function esc(t) { return String(t || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    function load(name) {
+      var slug = index[name];
+      if (!slug) return Promise.resolve(null);
+      if (!cache[slug]) cache[slug] = Roofline.loadShow(slug, 'show-data/', 'house-nodes.json?v=1').catch(function () { delete cache[slug]; return null; });
+      return cache[slug];
+    }
     try {
-      var show = await Roofline.loadShow('like-its-christmas');
-      var r = Roofline.makeRenderer(document.getElementById('roof'), show, { background: (window.__halloween ? 'house-night-halloween.jpg' : 'house-night.jpg') + '?v=50' });
-      var t0 = performance.now();
+      index = await fetch('show-data/index.json?v=1').then(function (x) { return x.json(); });
+      var first = await Roofline.loadShow(index[Object.keys(index)[0]], 'show-data/', 'house-nodes.json?v=1');
+      r = Roofline.makeRenderer(document.getElementById('roof'), first, { background: (window.__halloween ? 'house-night-halloween.jpg' : 'house-night.jpg') + '?v=50' });
+      r.setShow(null);
       r.start(function () {
-        return window.__pmPositionMs ? window.__pmPositionMs() : (performance.now() - t0) % r.durationMs;
+        if (!synced || !cur) return null;
+        var p = performance.now() - t0;
+        return p < r.durationMs ? p : null;
       });
-    } catch (e) { /* leave the static look if data fails */ }
+    } catch (e) { return; /* leave the static look if data fails */ }
+    async function poll() {
+      try {
+        var res = await fetch(RF, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Route': 'Viewer' }, body: JSON.stringify({ query: Q }) });
+        var show = (await res.json()).data.getShow || {};
+        var seq = show.playingNowSequence, name = seq && seq.name ? seq.name : '';
+        if (name !== cur) {
+          var firstSeen = cur === null;
+          cur = name; t0 = performance.now() - LAG_MS; synced = !firstSeen && !!name;
+          r.setShow(null);
+          if (name) {
+            var sh = await load(name);
+            if (sh && cur === name) r.setShow(sh);
+          }
+        }
+        if (name) {
+          np.innerHTML = '<b>Now playing</b> ' + esc(seq.displayName || show.playingNow) + (seq.artist ? ' <span>&middot; ' + esc(seq.artist) + '</span>' : '') +
+            (show.playingNext ? '<small>Up next: ' + esc(show.playingNext) + (synced ? '' : ' &middot; the lights here join in then') + '</small>' : '');
+          np.hidden = false;
+          if (show.playingNext) load(Object.keys(index).find(function (k) { return k.replace(/ - (Roofline|Draft|Short)$/, '') === show.playingNext || k === show.playingNext; }) || '');
+        } else np.hidden = true;
+      } catch (e) { /* try again next time */ }
+      setTimeout(poll, document.hidden ? 10000 : POLL_MS);
+    }
+    poll();
   });
 </script>
 </body>

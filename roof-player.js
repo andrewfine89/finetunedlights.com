@@ -9,22 +9,27 @@
   const NS = {};
   window.Roofline = NS;
 
-  async function loadShow(slug, base) {
+  async function fetchBytes(url) {
+    const resp = await fetch(url);
+    if (!resp.ok) throw new Error(url + ' ' + resp.status);
+    if ('DecompressionStream' in window) {
+      const stream = resp.body.pipeThrough(new DecompressionStream('gzip'));
+      return new Uint8Array(await new Response(stream).arrayBuffer());
+    }
+    return new Uint8Array(await resp.arrayBuffer()); // assume already plain
+  }
+
+  // Old format: roofline-nodes.json + <slug>.json {frames, step_ms, nodes, data}.
+  // New format (tools/export_web_shows.py): house-nodes.json {w, h, small, nodes} shared by every song.
+  async function loadShow(slug, base, nodesFile) {
     base = base || 'show-data/';
     const [nodes, manifest] = await Promise.all([
-      fetch(base + 'roofline-nodes.json').then(r => r.json()),
+      fetch(base + (nodesFile || 'roofline-nodes.json')).then(r => r.json()),
       fetch(base + slug + '.json').then(r => r.json()),
     ]);
-    const gzResp = await fetch(base + manifest.data);
-    let bytes;
-    if ('DecompressionStream' in window) {
-      const ds = new DecompressionStream('gzip');
-      const stream = gzResp.body.pipeThrough(ds);
-      bytes = new Uint8Array(await new Response(stream).arrayBuffer());
-    } else {
-      bytes = new Uint8Array(await gzResp.arrayBuffer()); // assume already plain
-    }
-    return { nodes: nodes.nodes, lines: nodes.lines || [], w: nodes.w, h: nodes.h, manifest, data: bytes };
+    const bytes = await fetchBytes(base + manifest.data);
+    return { nodes: nodes.nodes, small: nodes.small == null ? nodes.nodes.length : nodes.small,
+             lines: nodes.lines || [], w: nodes.w, h: nodes.h, manifest, data: bytes };
   }
 
   function makeRenderer(canvas, show, opts) {
@@ -34,8 +39,9 @@
     const lc = lit.getContext('2d');
     let bg = null;
     if (opts.background) { bg = new Image(); bg.src = opts.background; }
-    const { nodes, lines, w, h, manifest, data } = show;
-    const N = manifest.nodes, step = manifest.step_ms, frames = manifest.frames;
+    let { nodes, lines, w, h, manifest, data } = show;
+    let small = show.small == null ? nodes.length : show.small;
+    let N = manifest.nodes, step = manifest.step_ms, frames = manifest.frames;
     const gradCache = new Map();
     function grad(r, g, b) {
       const key = (r >> 4) << 8 | (g >> 4) << 4 | (b >> 4);
@@ -82,6 +88,7 @@
     window.addEventListener('resize', resize);
 
     function drawFrame(fi) {
+      const dark = fi == null || fi < 0 || !data;      // between songs: the house, unlit
       fi = Math.max(0, Math.min(frames - 1, fi | 0));
       ctx.setTransform(1, 0, 0, 1, 0, 0);
       ctx.fillStyle = '#0b0d14';
@@ -92,6 +99,7 @@
       lc.setTransform(1, 0, 0, 1, 0, 0);
       lc.clearRect(0, 0, lit.width, lit.height);
       lc.globalCompositeOperation = 'lighter';
+      if (dark) return;
       const base = fi * N * 3;
       const R = 10;
       for (let i = 0; i < N; i++) {
@@ -99,7 +107,8 @@
         const r = data[c], g = data[c + 1], b = data[c + 2];
         if (r + g + b < 24) continue;
         const x = ox + nodes[i][0] * scale, y = oy + nodes[i][1] * scale;
-        lc.setTransform(scale, 0, 0, scale, x, y);
+        const k = i >= small ? 0.35 : 1;               // the window tree's bulbs are drawn small
+        lc.setTransform(scale * k, 0, 0, scale * k, x, y);
         lc.fillStyle = grad(r, g, b);
         lc.fillRect(-R, -R, 2 * R, 2 * R);
       }
@@ -110,7 +119,7 @@
         if (r + g + b < 24) continue;
         const x = ox + nodes[i][0] * scale, y = oy + nodes[i][1] * scale;
         lc.fillStyle = `rgb(${r},${g},${b})`;
-        lc.globalAlpha = 0.9; lc.beginPath(); lc.arc(x, y, 1.7 * dpr, 0, 6.2832); lc.fill(); lc.globalAlpha = 1;
+        lc.globalAlpha = 0.9; lc.beginPath(); lc.arc(x, y, (i >= small ? 0.8 : 1.7) * dpr, 0, 6.2832); lc.fill(); lc.globalAlpha = 1;
       }
       ctx.globalCompositeOperation = 'lighter';
       ctx.filter = 'blur(' + (1.1 * dpr) + 'px)';
@@ -123,15 +132,25 @@
 
     let raf = 0, posFn = null;
     function loop() {
-      if (posFn) drawFrame(Math.round(posFn() / step));
+      if (posFn) { const p = posFn(); drawFrame(p == null ? -1 : Math.round(p / step)); }
       raf = requestAnimationFrame(loop);
     }
-    return {
+    const api = {
       start(positionMs) { posFn = positionMs; if (!raf) loop(); },
       stop() { cancelAnimationFrame(raf); raf = 0; },
+      // swap in another song (same house); null shows the house unlit
+      setShow(sh) {
+        if (!sh) { data = null; return; }
+        ({ nodes, lines, manifest, data } = sh);
+        small = sh.small == null ? nodes.length : sh.small;
+        N = manifest.nodes; step = manifest.step_ms; frames = manifest.frames;
+        api.frames = frames; api.step = step; api.durationMs = frames * step;
+        if (sh.w !== w || sh.h !== h) { w = sh.w; h = sh.h; resize(); }
+      },
       drawFrame, frames, step,
       durationMs: frames * step,
     };
+    return api;
   }
 
   NS.loadShow = loadShow;
