@@ -2,8 +2,7 @@
 // Seasons (every year):
 //   Halloween: Oct 24 - Oct 31            (HALLOWEEN switches it on/off)
 //   Christmas: day after Thanksgiving - Jan 1, then a quiet grace week Jan 2 - Jan 6
-// Nightly hours: sunset to 10 pm Sun-Thu; midnight Fri, Sat, Oct 31, Dec 24, Dec 25, Dec 31, Jan 1.
-// Grace week: sunset to 10 pm every night.
+// Nightly hours: sunset to midnight every night, grace week included (Andrew, 2026-12-06).
 // Sunset is computed for the show's location (rounded) in its own time zone.
 const LAT = 35.60, LON = -97.66;
 const TZ = 'America/Chicago';
@@ -52,12 +51,7 @@ function season(p) {
 }
 
 // closing time as minutes after local midnight (1440 = midnight)
-function closeMinutes(p, s) {
-  if (s.grace) return 22 * 60;
-  const holiday = (p.m === 12 && (p.d === 24 || p.d === 25 || p.d === 31)) || (p.m === 1 && p.d === 1) || (p.m === 10 && p.d === 31);
-  const weekend = p.wd === 5 || p.wd === 6;
-  return (holiday || weekend) ? 24 * 60 : 22 * 60;
-}
+const CLOSE = 24 * 60;
 
 function offSeasonText(p) {
   if (p.m <= 2) return 'Thanks for a great season. Back <b>next Halloween</b>';
@@ -76,8 +70,8 @@ function showStatus(now = new Date()) {
   const set = sunsetUTC(new Date(Date.UTC(p.y, p.m - 1, p.d, 18, 0, 0)));
   const ps = partsIn(set, TZ);
   const minutesNow = p.h * 60 + p.min, minutesSet = ps.h * 60 + ps.min;
-  const close = closeMinutes(p, s);
-  const closeText = close === 24 * 60 ? 'midnight' : '10 pm';
+  const close = CLOSE;
+  const closeText = 'midnight';
   if (minutesNow < minutesSet) {
     const wait = minutesSet - minutesNow;
     const soon = wait <= 90 ? ' (in ' + wait + ' min)' : '';
