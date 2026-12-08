@@ -131,15 +131,17 @@
     var Q = '{ getShow(showSubdomain: "finetunedlights") { playingNow playingNext playingNowSequence { name displayName artist } } }';
     var np = document.getElementById('np'), cache = {}, index = {}, r = null, cur = null, t0 = 0, synced = false;
     function esc(t) { return String(t || '').replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+    // index.json: sequence name -> {slug, title, artist} (an old copy may hold just the slug)
+    function entry(name) { var e = index[name]; return !e ? null : (typeof e === 'string' ? { slug: e, title: name, artist: '' } : e); }
     function load(name) {
-      var slug = index[name];
+      var e = entry(name), slug = e && e.slug;
       if (!slug) return Promise.resolve(null);
       if (!cache[slug]) cache[slug] = Roofline.loadShow(slug, 'show-data/', 'house-nodes.json?v=1').catch(function () { delete cache[slug]; return null; });
       return cache[slug];
     }
     try {
-      index = await fetch('show-data/index.json?v=1').then(function (x) { return x.json(); });
-      var first = await Roofline.loadShow(index[Object.keys(index)[0]], 'show-data/', 'house-nodes.json?v=1');
+      index = await fetch('show-data/index.json?v=2').then(function (x) { return x.json(); });
+      var first = await Roofline.loadShow(entry(Object.keys(index)[0]).slug, 'show-data/', 'house-nodes.json?v=1');
       r = Roofline.makeRenderer(document.getElementById('roof'), first, { background: (window.__halloween ? 'house-night-halloween.jpg' : 'house-night.jpg') + '?v=50' });
       r.setShow(null);
       r.start(function () {
@@ -152,7 +154,9 @@
       try {
         var res = await fetch(RF, { method: 'POST', headers: { 'Content-Type': 'application/json', 'Route': 'Viewer' }, body: JSON.stringify({ query: Q }) });
         var show = (await res.json()).data.getShow || {};
-        var seq = show.playingNowSequence, name = seq && seq.name ? seq.name : '';
+        // the songs people vote for come with Remote Falcon's own clean title; the filler looks and announcements are
+        // not in Remote Falcon, so only their sequence name arrives and the title comes from index.json
+        var seq = show.playingNowSequence, name = seq && seq.name ? seq.name : (entry(show.playingNow) ? show.playingNow : '');
         if (name !== cur) {
           var firstSeen = cur === null;
           cur = name; t0 = performance.now() - LAG_MS; synced = !firstSeen && !!name;
@@ -163,10 +167,13 @@
           }
         }
         if (name) {
-          np.innerHTML = '<b>Now playing</b> ' + esc(seq.displayName || show.playingNow) + (seq.artist ? ' <span>&middot; ' + esc(seq.artist) + '</span>' : '') +
-            (show.playingNext ? '<small>Up next: ' + esc(show.playingNext) + (synced ? '' : ' &middot; the lights here join in then') + '</small>' : '');
+          var e = entry(name) || {}, title = seq ? (seq.displayName || e.title || show.playingNow) : (e.title || name), artist = seq ? (seq.artist || e.artist) : e.artist;
+          var nextKey = show.playingNext ? (entry(show.playingNext) ? show.playingNext : Object.keys(index).find(function (k) { return entry(k).title === show.playingNext; })) : '';
+          var nextTitle = show.playingNext ? (entry(show.playingNext) ? entry(show.playingNext).title : show.playingNext) : '';
+          np.innerHTML = '<b>Now playing</b> ' + esc(title) + (artist ? ' <span>&middot; ' + esc(artist) + '</span>' : '') +
+            (nextTitle ? '<small>Up next: ' + esc(nextTitle) + (synced ? '' : ' &middot; the lights here join in then') + '</small>' : '');
           np.hidden = false;
-          if (show.playingNext) load(Object.keys(index).find(function (k) { return k.replace(/ - (Roofline|Draft|Short)$/, '') === show.playingNext || k === show.playingNext; }) || '');
+          if (nextKey) load(nextKey);
         } else np.hidden = true;
       } catch (e) { /* try again next time */ }
       setTimeout(poll, document.hidden ? 10000 : POLL_MS);

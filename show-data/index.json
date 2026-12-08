@@ -1,18 +1,222 @@
 {
- "Carol of the Bells - Roofline": "carol-of-the-bells-roofline",
- "Christmas Eve Sarajevo - Roofline": "christmas-eve-sarajevo-roofline",
- "Christmas Wrapping - Roofline": "christmas-wrapping-roofline",
- "Cozy Little Christmas - Roofline": "cozy-little-christmas-roofline",
- "Deck the Halls - Roofline": "deck-the-halls-roofline",
- "Dominick the Donkey - Short": "dominick-the-donkey-short",
- "Don't Leave Me This Way - Roofline": "don-t-leave-me-this-way-roofline",
- "Dot Chase": "dot-chase",
- "Flashing Lights - Gold Twinkle (Radio Cut)": "flashing-lights-gold-twinkle-radio-cut",
- "Golden - Roofline": "golden-roofline",
- "Like It's Christmas - Roofline": "like-it-s-christmas-roofline",
- "Mele Kalikimaka - Roofline": "mele-kalikimaka-roofline",
- "Sleigh Ride - Roofline": "sleigh-ride-roofline",
- "Step Into Christmas - Roofline": "step-into-christmas-roofline",
- "Underneath the Tree - Draft": "underneath-the-tree-draft",
- "We Didn't Start the Fire - Roofline": "we-didn-t-start-the-fire-roofline"
+ "A Million Dreams - Roofline": {
+  "artist": "Ziv Zaifman, Hugh Jackman & Michelle Williams",
+  "slug": "a-million-dreams-roofline",
+  "title": "A Million Dreams"
+ },
+ "All I Want for Christmas Is You - Roofline": {
+  "artist": "Mariah Carey",
+  "slug": "all-i-want-for-christmas-is-you-roofline",
+  "title": "All I Want for Christmas Is You"
+ },
+ "Announcement - Gingerbread Man": {
+  "artist": "Fine Tuned Lights",
+  "slug": "announcement-gingerbread-man",
+  "title": "The Gingerbread Man"
+ },
+ "Announcement - North Pole Tech Support": {
+  "artist": "Fine Tuned Lights",
+  "slug": "announcement-north-pole-tech-support",
+  "title": "North Pole Tech Support"
+ },
+ "Announcement - Pere Noel": {
+  "artist": "Fine Tuned Lights",
+  "slug": "announcement-pere-noel",
+  "title": "P\u00e8re No\u00ebl Interview"
+ },
+ "Announcement - Santa": {
+  "artist": "Fine Tuned Lights",
+  "slug": "announcement-santa",
+  "title": "A Word from Santa"
+ },
+ "Candy Cane Lane - Roofline": {
+  "artist": "Sia",
+  "slug": "candy-cane-lane-roofline",
+  "title": "Candy Cane Lane"
+ },
+ "Carol of the Bells - Roofline": {
+  "artist": "John Williams",
+  "slug": "carol-of-the-bells-roofline",
+  "title": "Carol of the Bells (From \"Home Alone\" Soundtrack)"
+ },
+ "Children's Christmas Dream - Northern Lights": {
+  "artist": "Bert Kaempfert",
+  "slug": "children-s-christmas-dream-northern-lights",
+  "title": "Children's Christmas Dream"
+ },
+ "Christmas Eve Sarajevo - Roofline": {
+  "artist": "Trans-Siberian Orchestra",
+  "slug": "christmas-eve-sarajevo-roofline",
+  "title": "Christmas Eve / Sarajevo 12/24 (Instrumental)"
+ },
+ "Christmas Wonderland - Silver & Gold": {
+  "artist": "Bert Kaempfert",
+  "slug": "christmas-wonderland-silver-gold",
+  "title": "Christmas Wonderland"
+ },
+ "Christmas Wrapping - Roofline": {
+  "artist": "The Waitresses",
+  "slug": "christmas-wrapping-roofline",
+  "title": "Christmas Wrapping (Single Edit) (Remastered)"
+ },
+ "Cozy Little Christmas - Roofline": {
+  "artist": "Katy Perry",
+  "slug": "cozy-little-christmas-roofline",
+  "title": "Cozy Little Christmas (Amazon Original)"
+ },
+ "DJ Play a Christmas Song - Roofline": {
+  "artist": "Cher",
+  "slug": "dj-play-a-christmas-song-roofline",
+  "title": "DJ Play a Christmas Song"
+ },
+ "Deck the Halls - Roofline": {
+  "artist": "Pentatonix",
+  "slug": "deck-the-halls-roofline",
+  "title": "Deck The Halls"
+ },
+ "Dominick the Donkey - Short": {
+  "artist": "Lou Monte",
+  "slug": "dominick-the-donkey-short",
+  "title": "Dominick the Donkey"
+ },
+ "Don't Leave Me This Way - Roofline": {
+  "artist": "Thelma Houston",
+  "slug": "don-t-leave-me-this-way-roofline",
+  "title": "Don't Leave Me This Way"
+ },
+ "Dot Chase": {
+  "artist": "Fine Tuned Lights",
+  "slug": "dot-chase",
+  "title": "Dot Chase"
+ },
+ "Everybody Wants to Rule the World - Roofline": {
+  "artist": "Tears for Fears",
+  "slug": "everybody-wants-to-rule-the-world-roofline",
+  "title": "Everybody Wants to Rule the World"
+ },
+ "Flashing Lights - Gold Twinkle (Radio Cut)": {
+  "artist": "Kanye West",
+  "slug": "flashing-lights-gold-twinkle-radio-cut",
+  "title": "Flashing Lights"
+ },
+ "Golden - Roofline": {
+  "artist": "KPop Demon Hunters",
+  "slug": "golden-roofline",
+  "title": "Golden"
+ },
+ "Grandma's Draidel - Blue & White March": {
+  "artist": "Mickey Katz",
+  "slug": "grandma-s-draidel-blue-white-march",
+  "title": "Grandma's Draidel"
+ },
+ "Holiday For Bells - Classic Five Twinkle": {
+  "artist": "Bert Kaempfert",
+  "slug": "holiday-for-bells-classic-five-twinkle",
+  "title": "Holiday For Bells"
+ },
+ "I Heard The Bells On Christmas Day - Emerald & Silver March": {
+  "artist": "Bert Kaempfert",
+  "slug": "i-heard-the-bells-on-christmas-day-emerald-silver-march",
+  "title": "I Heard The Bells On Christmas Day"
+ },
+ "I Ran - Roofline": {
+  "artist": "A Flock of Seagulls",
+  "slug": "i-ran-roofline",
+  "title": "I Ran (So Far Away)"
+ },
+ "It's the Most Wonderful Time of the Year - Roofline": {
+  "artist": "Andy Williams",
+  "slug": "it-s-the-most-wonderful-time-of-the-year-roofline",
+  "title": "It's the Most Wonderful Time of the Year"
+ },
+ "Jingo Jango - Jewel Tones": {
+  "artist": "Bert Kaempfert",
+  "slug": "jingo-jango-jewel-tones",
+  "title": "Jingo Jango"
+ },
+ "Jumpin' Jiminy Christmas - Red & Green March": {
+  "artist": "Bert Kaempfert",
+  "slug": "jumpin-jiminy-christmas-red-green-march",
+  "title": "Jumpin' Jiminy Christmas"
+ },
+ "Like It's Christmas - Roofline": {
+  "artist": "Jonas Brothers",
+  "slug": "like-it-s-christmas-roofline",
+  "title": "Like It's Christmas"
+ },
+ "Mele Kalikimaka - Roofline": {
+  "artist": "Bing Crosby & The Andrews Sisters",
+  "slug": "mele-kalikimaka-roofline",
+  "title": "Mele Kalikimaka"
+ },
+ "Ordinary - Roofline": {
+  "artist": "Alex Warren",
+  "slug": "ordinary-roofline",
+  "title": "Ordinary"
+ },
+ "Santa Claus Is Comin' To Town - Vintage C9 Chaser": {
+  "artist": "Bert Kaempfert",
+  "slug": "santa-claus-is-comin-to-town-vintage-c9-chaser",
+  "title": "Santa Claus Is Comin' To Town"
+ },
+ "September - Roofline": {
+  "artist": "Earth, Wind & Fire",
+  "slug": "september-roofline",
+  "title": "September"
+ },
+ "Sleigh Ride - Candy Cane Lane": {
+  "artist": "Bert Kaempfert",
+  "slug": "sleigh-ride-candy-cane-lane",
+  "title": "Sleigh Ride"
+ },
+ "Sleigh Ride - Roofline": {
+  "artist": "Boston Pops Orchestra & Keith Lockhart",
+  "slug": "sleigh-ride-roofline",
+  "title": "Sleigh Ride"
+ },
+ "Step Into Christmas - Roofline": {
+  "artist": "Elton John",
+  "slug": "step-into-christmas-roofline",
+  "title": "Step Into Christmas"
+ },
+ "The Little Drummer Boy - Blue, Orange & White March": {
+  "artist": "Bert Kaempfert",
+  "slug": "the-little-drummer-boy-blue-orange-white-march",
+  "title": "The Little Drummer Boy"
+ },
+ "This Christmas - Roofline": {
+  "artist": "Donny Hathaway",
+  "slug": "this-christmas-roofline",
+  "title": "This Christmas"
+ },
+ "Toy Parade - Rainbow Wave": {
+  "artist": "Bert Kaempfert",
+  "slug": "toy-parade-rainbow-wave",
+  "title": "Toy Parade"
+ },
+ "Underneath the Tree - Draft": {
+  "artist": "Kelly Clarkson",
+  "slug": "underneath-the-tree-draft",
+  "title": "Underneath the Tree"
+ },
+ "We Didn't Start the Fire - Roofline": {
+  "artist": "Billy Joel",
+  "slug": "we-didn-t-start-the-fire-roofline",
+  "title": "We Didn't Start the Fire"
+ },
+ "We Don't Talk About Bruno - Roofline": {
+  "artist": "Carolina Gait\u00e1n - La Gaita & Mauro Castillo & Adassa & Rhenzy Feliz & Diane Guerrero & Stephanie Beatriz & Encanto - Cast",
+  "slug": "we-don-t-talk-about-bruno-roofline",
+  "title": "We Don't Talk About Bruno"
+ },
+ "White Christmas - Blue Twinkle": {
+  "artist": "Bert Kaempfert",
+  "slug": "white-christmas-blue-twinkle",
+  "title": "White Christmas"
+ },
+ "Winter Wonderland - Winter Snowfall": {
+  "artist": "Bert Kaempfert",
+  "slug": "winter-wonderland-winter-snowfall",
+  "title": "Winter Wonderland"
+ }
 }

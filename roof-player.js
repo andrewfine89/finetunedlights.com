@@ -4,7 +4,7 @@
 //   - 'pulsemesh' : the PulseMesh player's getStatus().position (production;
 //                   licensed audio, synced to what phones hear). Enabled by the
 //                   page; this file only reads a positionMs() callback.
-// Node positions and per-frame RGB come from tools/export_show_web.py.
+// Node positions and per-frame RGB come from tools/export_web_shows.py.
 (function () {
   const NS = {};
   window.Roofline = NS;
@@ -19,12 +19,12 @@
     return new Uint8Array(await resp.arrayBuffer()); // assume already plain
   }
 
-  // Old format: roofline-nodes.json + <slug>.json {frames, step_ms, nodes, data}.
-  // New format (tools/export_web_shows.py): house-nodes.json {w, h, small, nodes} shared by every song.
+  // tools/export_web_shows.py: house-nodes.json {w, h, small, nodes} shared by every song, and <slug>.json
+  // {frames, step_ms, nodes, data} for each.
   async function loadShow(slug, base, nodesFile) {
     base = base || 'show-data/';
     const [nodes, manifest] = await Promise.all([
-      fetch(base + (nodesFile || 'roofline-nodes.json')).then(r => r.json()),
+      fetch(base + (nodesFile || 'house-nodes.json')).then(r => r.json()),
       fetch(base + slug + '.json').then(r => r.json()),
     ]);
     const bytes = await fetchBytes(base + manifest.data);
