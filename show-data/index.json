@@ -104,6 +104,11 @@
   "slug": "golden-roofline",
   "title": "Golden"
  },
+ "Grand Finale - Roofline": {
+  "artist": "Santa & Trans-Siberian Orchestra",
+  "slug": "grand-finale-roofline",
+  "title": "Grand Finale"
+ },
  "Grandma's Draidel - Blue & White March": {
   "artist": "Mickey Katz",
   "slug": "grandma-s-draidel-blue-white-march",
@@ -204,9 +209,9 @@
   "slug": "underneath-the-tree-roofline",
   "title": "Underneath the Tree"
  },
- "We Didn't Start the Fire - Roofline": {
+ "We Didn't Start the Fire - Full": {
   "artist": "Billy Joel",
-  "slug": "we-didn-t-start-the-fire-roofline",
+  "slug": "we-didn-t-start-the-fire-full",
   "title": "We Didn't Start the Fire"
  },
  "We Don't Talk About Bruno - Roofline": {
