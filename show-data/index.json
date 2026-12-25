@@ -209,6 +209,41 @@
   "slug": "underneath-the-tree-roofline",
   "title": "Underneath the Tree"
  },
+ "Vote Intro": {
+  "artist": "Santa",
+  "slug": "vote-intro",
+  "title": "Your vote is up next"
+ },
+ "Vote Intro - Countdown": {
+  "artist": "Santa",
+  "slug": "vote-intro-countdown",
+  "title": "Your vote is up next"
+ },
+ "Vote Intro - Countdown 2": {
+  "artist": "Santa",
+  "slug": "vote-intro-countdown-2",
+  "title": "Your vote is up next"
+ },
+ "Vote Intro - Present 2": {
+  "artist": "Santa",
+  "slug": "vote-intro-present-2",
+  "title": "Your vote is up next"
+ },
+ "Vote Intro - Record": {
+  "artist": "Santa",
+  "slug": "vote-intro-record",
+  "title": "Your vote is up next"
+ },
+ "Vote Intro - Record 2": {
+  "artist": "Santa",
+  "slug": "vote-intro-record-2",
+  "title": "Your vote is up next"
+ },
+ "Vote Intro - Snow Globe": {
+  "artist": "Santa",
+  "slug": "vote-intro-snow-globe",
+  "title": "Your vote is up next"
+ },
  "We Didn't Start the Fire - Full": {
   "artist": "Billy Joel",
   "slug": "we-didn-t-start-the-fire-full",
@@ -228,5 +263,10 @@
   "artist": "Bert Kaempfert",
   "slug": "winter-wonderland-winter-snowfall",
   "title": "Winter Wonderland"
+ },
+ "You Make It Feel Like Christmas - Roofline": {
+  "artist": "Gwen Stefani ft. Blake Shelton",
+  "slug": "you-make-it-feel-like-christmas-roofline",
+  "title": "You Make It Feel Like Christmas"
  }
 }
